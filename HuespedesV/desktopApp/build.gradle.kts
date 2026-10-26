@@ -7,14 +7,12 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.shared)
+    implementation(project(":shared"))
 
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutinesSwing)
 
     implementation(libs.compose.uiToolingPreview)
-    // Dependencia para iconos
-    implementation("org.jetbrains.compose.material:material-icons-extended:1.7.3")
 }
 
 compose.desktop {
