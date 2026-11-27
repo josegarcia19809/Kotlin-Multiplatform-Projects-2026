@@ -1,12 +1,20 @@
 package org.example.huespedes
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -38,59 +46,41 @@ fun VentanaEditar(
         mutableStateOf("")
     }
 
-    Column(
-        modifier = Modifier
-            .padding(20.dp)
-    ) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
 
-        Text("✏️ Editar huésped")
+        Text("Editar huésped", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("Actualiza la información del registro.", color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-        Spacer(modifier = Modifier.height(10.dp))
-
-        TextField(
+        OutlinedTextField(
             value = nombre,
             onValueChange = {
                 nombre = it
             },
-            label = {
-                Text("Nombre")
-            }
+            label = { Text("Nombre completo") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
-
-        TextField(
+        OutlinedTextField(
             value = telefono,
             onValueChange = {
                 telefono = it
             },
-            label = {
-                Text("Teléfono")
-            }
+            label = { Text("Teléfono") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
-
-        TextField(
+        OutlinedTextField(
             value = dias,
             onValueChange = {
                 dias = it
             },
-            label = {
-                Text("Días")
-            }
+            label = { Text("Días de estancia") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
-
-        TextField(
+        OutlinedTextField(
             value = nacionalidad,
             onValueChange = {
                 nacionalidad = it
             },
-            label = {
-                Text("Nacionalidad")
-            }
+            label = { Text("Nacionalidad") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)
         )
 
         Spacer(modifier = Modifier.height(20.dp))

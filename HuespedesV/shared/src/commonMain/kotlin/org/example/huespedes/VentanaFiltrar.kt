@@ -1,144 +1,39 @@
 package org.example.huespedes
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun VentanaFiltrar(
-    onCerrar: () -> Unit
-) {
+fun VentanaFiltrar(onCerrar: () -> Unit) {
+    var nacionalidadBuscar by remember { mutableStateOf("") }
+    var resultados by remember { mutableStateOf(listOf<Huesped>()) }
+    var mensaje by remember { mutableStateOf("") }
 
-    var nacionalidadBuscar by remember {
-        mutableStateOf("")
-    }
-
-    var resultados by remember {
-        mutableStateOf(listOf<Huesped>())
-    }
-
-    var mensaje by remember {
-        mutableStateOf("")
-    }
-
-    Column(
-        modifier = Modifier
-            .padding(20.dp)
-    ) {
-
-        Text("🌎 Filtrar por nacionalidad")
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        TextField(
-            value = nacionalidadBuscar,
-            onValueChange = {
-                nacionalidadBuscar = it
-            },
-            label = {
-                Text("Nacionalidad")
-            }
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Button(
-            onClick = {
-                resultados =
-                    HuespedService.huespedes.filter {
-                        it.nacionalidad.lowercase() ==
-                                nacionalidadBuscar.lowercase()
-                    }
-
-                mensaje =
-                    if (resultados.isEmpty()) {
-                        "❌ No se encontraron huéspedes"
-                    } else {
-                        "✅ ${resultados.size} huéspedes encontrados"
-                    }
-            }
-        ) {
-            Text("Filtrar")
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(28.dp)) {
+        Text("Filtrar huéspedes", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(6.dp))
+        Text("Consulta los registros por nacionalidad.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(20.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedTextField(value = nacionalidadBuscar, onValueChange = { nacionalidadBuscar = it }, label = { Text("Nacionalidad") }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp), singleLine = true)
+            Button(onClick = {
+                resultados = HuespedService.huespedes.filter { it.nacionalidad.trim().equals(nacionalidadBuscar.trim(), ignoreCase = true) }
+                mensaje = if (resultados.isEmpty()) "No se encontraron huéspedes" else "${resultados.size} ${if (resultados.size == 1) "huésped encontrado" else "huéspedes encontrados"}"
+            }, modifier = Modifier.alignByBaseline().padding(top = 8.dp), shape = RoundedCornerShape(9.dp)) { Text("Filtrar") }
         }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Text(mensaje)
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-
-            Text(
-                "Nombre",
-                modifier = Modifier.width(150.dp)
-            )
-
-            Text(
-                "Teléfono",
-                modifier = Modifier.width(120.dp)
-            )
-
-            Text(
-                "Días",
-                modifier = Modifier.width(80.dp)
-            )
-
-            Text("Nacionalidad")
+        if (mensaje.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            Text(mensaje, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        LazyColumn {
-            items(resultados) { huesped ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 5.dp)
-                ) {
-
-                    Text(
-                        huesped.nombre,
-                        modifier = Modifier.width(150.dp)
-                    )
-
-                    Text(
-                        huesped.telefono,
-                        modifier = Modifier.width(120.dp)
-                    )
-
-                    Text(
-                        huesped.dias.toString(),
-                        modifier = Modifier.width(80.dp)
-                    )
-
-                    Text(huesped.nacionalidad)
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Button(
-            onClick = {
-                onCerrar()
-            }
-        ) {
-            Text("Cerrar")
-        }
+        Spacer(Modifier.height(14.dp))
+        TablaHuespedes(resultados, Modifier.weight(1f).fillMaxWidth())
+        Spacer(Modifier.height(14.dp))
+        OutlinedButton(onClick = onCerrar, shape = RoundedCornerShape(9.dp)) { Text("Cerrar") }
     }
 }
