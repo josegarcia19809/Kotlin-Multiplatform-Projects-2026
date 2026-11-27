@@ -1,43 +1,44 @@
 package org.example.saludo
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
 
 @Composable
 fun Botones() {
     Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        Modifier.fillMaxWidth().padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-
-        // 🏷️ TÍTULO ARRIBA
-        Text(
-            text = "Ejemplo de Botones",
-            fontSize = 26.sp,
-            modifier = Modifier.padding(bottom = 20.dp)
-        )
-
-        // 🔘 FILA DE BOTONES CENTRADA
-        Row(
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            BotonElevado()
-            SpaceHorizontal()
-            BotonSecundario()
-            SpaceHorizontal()
-            BotonOutlined()
-            SpaceHorizontal()
-            BotonTexto()
+        Text("Estilos de botón", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF17324D))
+        Text("Una colección de acciones con distintos niveles de énfasis.", color = Color(0xFF667788))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                BotonElevado()
+                BotonSecundario()
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                BotonOutlined()
+                BotonTexto()
+            }
         }
     }
 }
@@ -46,55 +47,34 @@ fun Botones() {
 fun BotonElevado() {
     ElevatedButton(
         onClick = {},
-        colors = ButtonDefaults.elevatedButtonColors(
-            containerColor = Color(0xFF1976D2),
-            contentColor = Color.White
-        )
-    ) {
-        Text("Primario", fontSize = 20.sp)
-    }
+        shape = RoundedCornerShape(10.dp),
+        colors = ButtonDefaults.elevatedButtonColors(containerColor = Color(0xFF2F6B9A), contentColor = Color.White)
+    ) { Text("Primario", fontWeight = FontWeight.SemiBold) }
 }
-
 
 @Composable
-fun SpaceHorizontal() {
-    Spacer(modifier = Modifier.width(10.dp))
-}
+fun SpaceHorizontal() { Spacer(Modifier.width(10.dp)) }
 
 @Composable
 fun BotonSecundario() {
     Button(
-        onClick = {},
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color(0xFF388E3C),
-            contentColor = Color.White
-        )
-    ) {
-        Text("Secundario", fontSize = 20.sp)
-    }
+        onClick = {}, shape = RoundedCornerShape(10.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEAF2F8), contentColor = Color(0xFF214E70))
+    ) { Text("Secundario", fontWeight = FontWeight.SemiBold) }
 }
 
 @Composable
 fun BotonOutlined() {
     OutlinedButton(
-        onClick = {},
-        colors = ButtonDefaults.outlinedButtonColors(
-            contentColor = Color(0xFFD32F2F)
-        ),
-        border = BorderStroke(2.dp, Color(0xFFD32F2F))
-    ) {
-        Text("Outlined", fontSize = 20.sp)
-    }
+        onClick = {}, shape = RoundedCornerShape(10.dp),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF2F6B9A)),
+        border = BorderStroke(1.dp, Color(0xFF9BB7CE))
+    ) { Text("Contorno") }
 }
 
 @Composable
 fun BotonTexto() {
-    TextButton(
-        onClick = {},
-        colors = ButtonDefaults.textButtonColors(
-            contentColor = Color(0xFF7B1FA2)
-        )
-    ) {
-        Text("Text Button", fontSize = 20.sp)
+    TextButton(onClick = {}, shape = RoundedCornerShape(10.dp)) {
+        Text("Solo texto", color = Color(0xFF2F6B9A), fontWeight = FontWeight.SemiBold)
     }
 }
